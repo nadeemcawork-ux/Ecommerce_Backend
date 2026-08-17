@@ -24,9 +24,17 @@ src/
 └── validators/      # Zod request-validation schemas
 
 
+-> Live Demo
+
+Deployed on Render: https://ecommerce-backend-glby.onrender.com/api
+
+Note: Render free-tier instances spin down after inactivity, so the first request after 
+idle time may take 30-60 seconds to respond. Health check: 
+https://ecommerce-backend-glby.onrender.com/api/health
+
 -> Setup & Run Instructions
 
-* Option 1: Local
+* Option 1: Clone & Run Locally
 
 1. Clone the repo and install dependencies:
    
@@ -47,17 +55,14 @@ src/
 
 5. The API will be available at:
 
-   http://localhost:5000/api
+   http://localhost:2000/api
 
    (port is configurable via `PORT` in `.env`)
 
-* Option 2: Docker
+* Option 2: Use the Live Deployment
 
-
-docker-compose up --build
-
-
-This starts both the API and a MongoDB container together. Note: the bundled `mongo:7` image runs as a standalone instance, so order-placement (which uses a transaction) requires either connecting this setup to an external replica-set MongoDB (e.g. Atlas, by overriding `MONGO_URI`) or initializing the Mongo container as a single-node replica set.
+No setup required — the API is already deployed and running on Render. Use the base URL 
+above with the Postman collection or any HTTP client.
 
 -> Seeding an Admin Account
 
@@ -156,11 +161,15 @@ Filtering by a parent category (e.g. `?category=<electronicsId>`) automatically 
 => Rate limiting (stricter on auth routes, general limit on the rest  of the API)
 => Request logging (Morgan)
 => Database indexing — `User.email` (unique), `Category.parent`/`slug`, `Product` text index (search) + category/status/price compound index, `Order` user+createdAt/status
-=> Docker setup (Dockerfile + docker-compose.yml)
+
 
 -> Postman Collection
 
-See `postman_collection.json` in the repo root. Import into Postman and set the `baseUrl` collection variable to your running server's URL (default `http://localhost:5000/api`).
+
+See postman_collection.json in the repo root. Import into Postman and set the baseUrl
+collection variable to either:
+- Live: https://ecommerce-backend-glby.onrender.com/api
+- Local: http://localhost:2000/api (default)
 
 -> Environment Variables
 
